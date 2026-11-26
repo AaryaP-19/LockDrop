@@ -1,0 +1,10 @@
+# Normalise line endings so the project behaves the same on Windows, macOS and Linux.
+* text=auto
+# Shell scripts break with Windows (CRLF) line endings, and .cmd files expect them.
+mvnw text eol=lf
+*.cmd text eol=crlf
+# Binary files must never be modified by Git.
+*.jar binary
+*.png binary
+*.gif binary
+*.jpg binary
