@@ -1,6 +1,8 @@
-# File Encryptor
+# LockDrop
 
-A small desktop app that locks any file with a password and unlocks it again.
+Password-based AES-256 file encryption desktop app in Java (Swing + FlatLaf).
+
+LockDrop is a small desktop app that locks any file with a password and unlocks it again.
 It uses AES-256-GCM encryption with a PBKDF2 password key, built only on the
 cryptography that ships with Java (`javax.crypto`).
 
@@ -32,17 +34,17 @@ From the project folder:
 ```bat
 :: Windows (Command Prompt or PowerShell)
 mvnw.cmd clean package
-java -jar target\file-encryptor-1.0.0.jar
+java -jar target\lockdrop-1.0.0.jar
 ```
 
 ```sh
 # macOS / Linux
 ./mvnw clean package
-java -jar target/file-encryptor-1.0.0.jar
+java -jar target/lockdrop-1.0.0.jar
 ```
 
 `clean package` compiles the code, runs all tests, and builds **one self-contained jar** at
-`target/file-encryptor-1.0.0.jar` (it includes FlatLaf, so it needs no other files). You can
+`target/lockdrop-1.0.0.jar` (it includes FlatLaf, so it needs no other files). You can
 copy that jar anywhere.
 
 Run only the tests with `mvnw.cmd test` (Windows) or `./mvnw test`.

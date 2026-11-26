@@ -8,7 +8,7 @@ import javax.swing.SwingUtilities;
 import java.lang.System.Logger.Level;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Entry point of the File Encryptor desktop app. */
+/** Entry point of the LockDrop desktop app. */
 public final class App {
 
     private static final System.Logger LOG = System.getLogger(App.class.getName());
@@ -40,7 +40,7 @@ public final class App {
                 SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(null,
                         "Something unexpected went wrong:\n" + error
                         + "\n\nThe app may not work correctly. Please restart it.",
-                        "File Encryptor", JOptionPane.ERROR_MESSAGE));
+                        "LockDrop", JOptionPane.ERROR_MESSAGE));
             }
         });
     }

@@ -58,7 +58,7 @@ import java.util.List;
 public final class MainWindow {
 
     private static final System.Logger LOG = System.getLogger(MainWindow.class.getName());
-    private static final String APP_NAME = "File Encryptor";
+    private static final String APP_NAME = "LockDrop"; // window title and header text
     private static final String CARD_IDLE = "idle";
     private static final String CARD_BUSY = "busy";
 

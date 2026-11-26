@@ -14,11 +14,11 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>in.aarya</groupId>
-    <artifactId>file-encryptor</artifactId>
+    <artifactId>lockdrop</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>File Encryptor</name>
+    <name>LockDrop</name>
     <description>Desktop app that encrypts and decrypts files with a password (AES-256-GCM).</description>
 
     <properties>
