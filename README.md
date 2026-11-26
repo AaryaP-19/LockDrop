@@ -2,12 +2,32 @@
 
 Password-based AES-256 file encryption desktop app in Java (Swing + FlatLaf).
 
+<p align="center">
+  <img src="docs/screenshots/lockdrop-light.png" alt="LockDrop in light mode, ready to encrypt a PDF with a strong password" width="49%">
+  <img src="docs/screenshots/lockdrop-dark.png" alt="LockDrop in dark mode, ready to decrypt the encrypted PDF" width="49%">
+</p>
+<p align="center"><em>Light mode: encrypting a file. Dark mode: decrypting it (Decrypt was picked automatically).</em></p>
+
 LockDrop is a small desktop app that locks any file with a password and unlocks it again.
 It uses AES-256-GCM encryption with a PBKDF2 password key, built only on the
 cryptography that ships with Java (`javax.crypto`).
 
 This is a **learning project**. Read [Limitations](#limitations) before using it
 for anything important.
+
+## Download
+
+1. Download **`lockdrop-1.0.0.jar`** from the [Releases page](https://github.com/AaryaP-19/lockdrop/releases).
+2. You need **Java 11 or newer**. Check with `java -version`; if Java is missing, install a
+   free one such as [Eclipse Temurin](https://adoptium.net).
+3. Open a terminal in the folder where you saved the jar and run:
+
+   ```
+   java -jar lockdrop-1.0.0.jar
+   ```
+
+On Windows you can also double-click the jar; if that doesn't work, see
+[Double-clicking the jar](#double-clicking-the-jar-windows).
 
 ## What it does
 
@@ -23,13 +43,20 @@ for anything important.
 
 ## Requirements
 
-- **Java 11 or newer.** To build you need a JDK (e.g. the JDK 17 that is already installed);
-  to only run the jar, a JRE is enough.
+- **Java 11 or newer.** To only run the jar, a Java runtime (JRE) is enough; to build from
+  source you need a JDK (11 or newer, e.g. Temurin 17).
 - Nothing else. Maven is downloaded automatically by the Maven Wrapper (`mvnw`).
 
 ## Build and run from the command line
 
-From the project folder:
+Get the code:
+
+```sh
+git clone https://github.com/AaryaP-19/lockdrop.git
+cd lockdrop
+```
+
+Then build and run from the `lockdrop` folder:
 
 ```bat
 :: Windows (Command Prompt or PowerShell)
@@ -57,7 +84,8 @@ Run only the tests with `mvnw.cmd test` (Windows) or `./mvnw test`.
 Double-clicking works once `.jar` files are linked to Java. If double-clicking does nothing or
 asks which app to use: right-click the jar, choose **Open with**, then
 **Choose another app**, then **More apps**, then **Look for another app on this PC**, and select
-`C:\Program Files\Java\jdk-17\bin\javaw.exe`, with **Always use this app** ticked.
+`javaw.exe` in the `bin` folder of your Java installation (for example
+`C:\Program Files\Java\jdk-17\bin\javaw.exe`), with **Always use this app** ticked.
 (`javaw` is the Java launcher that doesn't open a console window.)
 
 ## Build and run in VS Code
@@ -69,7 +97,7 @@ asks which app to use: right-click the jar, choose **Open with**, then
 4. Tests: open the **Testing** panel (flask icon) and click "Run Tests".
 
 If VS Code shows errors like *"The declared package ... does not match the expected
-package src.main.java..."* (it remembers the folder from before it was a Maven project), open
+package src.main.java..."* (this happens if VS Code saw the folder before it had a `pom.xml`), open
 the Command Palette (`Ctrl+Shift+P`) and run **Java: Clean Java Language Server Workspace**,
 then choose *Restart and delete*.
 
@@ -139,6 +167,8 @@ src/main/java/in/aarya/encryptor/
     OutputNames.java            Suggested save names (testable, no Swing)
     FileSizes.java, Icons.java, Theme.java
 src/test/java/...               JUnit 5 tests (92 tests)
+docs/screenshots/               Images used in this README
+LICENSE                         MIT license
 ```
 
 The crypto package knows nothing about the UI. That separation is why it can be tested
@@ -164,9 +194,17 @@ thoroughly and could be reused later (for example behind a web or command-line i
 
 ## What changed from the original version
 
-The first commit in git contains the original two-file app, so you can compare:
-`git diff 5797a95 HEAD --stat`, or browse each step with `git log`. In short:
-the old "encryption" added a single number (the digit sum of the key) to every byte, so there
-were only about 82 possible keys and `96`, `555` and `12345` were the same key. It also
-didn't compile, loaded entire files into memory, and showed "completed" before doing any
-work. All of that has been replaced.
+The first commit in git ("Original code as-is") contains the original two-file app, and each
+rebuild step is its own commit, so you can follow the whole change with `git log --reverse`.
+In short: the old "encryption" added a single number (the digit sum of the key) to every
+byte, so there were only about 82 possible keys and `96`, `555` and `12345` were the same
+key. It also didn't compile, loaded entire files into memory, and showed "completed" before
+doing any work. All of that has been replaced.
+
+## License
+
+LockDrop is released under the [MIT License](LICENSE).
+
+The release jar bundles [FlatLaf](https://github.com/JFormDesigner/FlatLaf), which is licensed
+under the Apache License 2.0; its license text is included inside the jar
+(`META-INF/LICENSE`).

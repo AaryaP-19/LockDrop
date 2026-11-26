@@ -2,6 +2,10 @@
 target/
 # Created by some Maven plugins if misconfigured
 dependency-reduced-pom.xml
+# Built jars and classes never belong in git: the release jar is attached to a
+# GitHub Release instead. (The Maven Wrapper here is script-only and has no jar.)
+*.jar
+*.class
 
 # ---- Test output / files made while trying the app ----
 # Encrypted files and leftover temporary files should never end up in git.
@@ -25,6 +29,11 @@ nbproject/
 nbactions.xml
 
 # ---- Operating system files ----
+# macOS
 .DS_Store
+._*
+# Windows
 Thumbs.db
+ehthumbs.db
 desktop.ini
+$RECYCLE.BIN/
